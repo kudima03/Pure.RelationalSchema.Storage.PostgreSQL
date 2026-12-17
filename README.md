@@ -1,6 +1,6 @@
 # Pure.RelationalSchema.Storage.PostgreSQL
 
-PostgreSQL storage for the **Pure** relational schema ecosystem. This package has been **split into separate packages**; `Pure.RelationalSchema.Storage.PostgreSQL` is now a meta-package that contains no code and references all of them, and this repository aggregates their sources as submodules.
+PostgreSQL storage for the **Pure** relational schema ecosystem. This package has been **split into separate packages**; `Pure.RelationalSchema.Storage.PostgreSQL` is now a meta-package that contains no code and references all of them, and this repository aggregates the sources of Abstractions, Creation, Querying, Insertion, Migration, Destruction and Existence as submodules. Updating, Upserting and Deletion are released from their own repositories and are not included under `modules/`.
 
 [![.NET build](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL/actions/workflows/build.yml)
 [![NuGet](https://img.shields.io/nuget/v/Pure.RelationalSchema.Storage.PostgreSQL)](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL)
@@ -14,14 +14,18 @@ PostgreSQL storage for the **Pure** relational schema ecosystem. This package ha
 | [`Pure.RelationalSchema.Storage.PostgreSQL.Creation`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Creation) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Creation) | `PostgreSqlCreatedSchema` (DDL) |
 | [`Pure.RelationalSchema.Storage.PostgreSQL.Querying`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Querying) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Querying) | `PostgreSqlStoredSchemaDataSet`, `PostgreSqlStoredTableDataSet` |
 | [`Pure.RelationalSchema.Storage.PostgreSQL.Insertion`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Insertion) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Insertion) | `PostgreSqlStoredSchemaDataSetWithInsertedRows` |
+| [`Pure.RelationalSchema.Storage.PostgreSQL.Updating`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Updating) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Updating) | `PostgreSqlStoredSchemaDataSetWithUpdatedRows` |
+| [`Pure.RelationalSchema.Storage.PostgreSQL.Upserting`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Upserting) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Upserting) | `PostgreSqlStoredSchemaDataSetWithUpsertedRows` |
+| [`Pure.RelationalSchema.Storage.PostgreSQL.Deletion`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Deletion) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Deletion) | `PostgreSqlStoredSchemaDataSetWithDeletedRows` |
 | [`Pure.RelationalSchema.Storage.PostgreSQL.Migration`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Migration) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Migration) | `PostgreSqlMigratedSchema`, `SchemaMigration`, `TableMapping`, `ColumnMapping` |
 | [`Pure.RelationalSchema.Storage.PostgreSQL.Destruction`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Destruction) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Destruction) | `PostgreSqlDroppedSchema` |
 | [`Pure.RelationalSchema.Storage.PostgreSQL.Existence`](https://www.nuget.org/packages/Pure.RelationalSchema.Storage.PostgreSQL.Existence) | [source](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Existence) | `PostgreSqlStoredSchemaExistence` |
 
-Installing `Pure.RelationalSchema.Storage.PostgreSQL` pulls in all seven. To take only what you need, reference the individual packages instead.
+Installing `Pure.RelationalSchema.Storage.PostgreSQL` pulls in all ten. To take only what you need, reference the individual packages instead.
 
 - Insertion and Querying depend on Abstractions; they do not depend on each other or on Creation.
 - Migration depends on Creation (`0.1.0-preview.0.4.0` or later), which creates what is new in the target schema, and on [`Pure.RelationalSchema.Migration.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Migration.Abstractions) (`ISchemaMigration`, `ITableMapping`, `IColumnMapping`).
+- Updating, Upserting and Deletion decorate a dataset that implements `IPostgreSqlStoredSchemaDataSet` (from Abstractions), such as the one Querying provides.
 - Destruction depends on none of the other packages. It finds the storage by the same schema hash that Creation uses.
 - Existence depends on none of the other packages either. It looks up the storage by the same schema hash.
 

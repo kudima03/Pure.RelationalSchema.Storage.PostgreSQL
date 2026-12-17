@@ -9,7 +9,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <PackageId>Pure.RelationalSchema.Storage.PostgreSQL</PackageId>
-    <Description>Meta-package that references the Abstractions, Creation, Querying, Insertion, Migration, Destruction and Existence packages of the Pure relational schema PostgreSQL storage. It contains no code.</Description>
+    <Description>Meta-package that references the Abstractions, Creation, Querying, Insertion, Updating, Upserting, Deletion, Migration, Destruction and Existence packages of the Pure relational schema PostgreSQL storage. It contains no code.</Description>
     <Authors>Dmitry Kurochkin</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -23,6 +23,10 @@
     <PackageReference
       Include="Pure.RelationalSchema.Storage.PostgreSQL.Creation"
       Version="0.1.0-preview.1.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Deletion"
+      Version="0.1.0-preview.1.1.1"
     />
     <PackageReference
       Include="Pure.RelationalSchema.Storage.PostgreSQL.Destruction"
@@ -43,6 +47,14 @@
     <PackageReference
       Include="Pure.RelationalSchema.Storage.PostgreSQL.Querying"
       Version="0.1.0-preview.0.13.3"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Updating"
+      Version="0.1.0-preview.0.2.1"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Upserting"
+      Version="0.1.0-preview.0.1.1"
     />
   </ItemGroup>
   <ItemGroup>
