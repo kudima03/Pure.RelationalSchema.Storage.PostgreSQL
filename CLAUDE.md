@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 An aggregation of the PostgreSQL storage packages for the Pure relational schema ecosystem. It holds **no code of its own**:
 
 - `src/Pure.RelationalSchema.Storage.PostgreSQL/` is a meta-package project (`IncludeBuildOutput=false`) that only references ten packages: the seven below (included as submodules) plus Updating, Upserting and Deletion, which are released from their own repositories and are not submodules. Do not add source files to it.
-- `modules/` contains the package repositories as git submodules, pinned to released tags:
+- `modules/` contains the package repositories as git submodules that track each repository's `main` branch (`branch = main` in `.gitmodules`; Dependabot moves the pointers to the latest commit). A pointer can therefore be ahead of the last release, and the meta-package's `PackageReference` versions, which are released NuGet versions, may differ from the submodule commits:
   - [Abstractions](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Abstractions)
   - [Creation](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Creation)
   - [Querying](https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL.Querying)
@@ -33,7 +33,7 @@ Pack the meta-package project explicitly: `dotnet pack` without a project would 
 
 ## Releasing
 
-Pushing a semver tag matching `*.*.*` triggers `.github/workflows/publish-nuget.yml`, which packs the meta-package with the tag as its version and publishes it to GitHub Packages and NuGet.org. Before tagging, make sure the `PackageReference` versions in the csproj and the submodule pointers match the releases of the ten packages.
+Pushing a semver tag matching `*.*.*` triggers `.github/workflows/publish-nuget.yml`, which packs the meta-package with the tag as its version and publishes it to GitHub Packages and NuGet.org. Before tagging, make sure the `PackageReference` versions in the csproj match the releases of the ten packages. The submodule pointers follow `main` and need not match them.
 
 ## Commit Messages
 
