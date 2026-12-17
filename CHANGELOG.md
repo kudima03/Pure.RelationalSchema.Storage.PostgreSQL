@@ -6,6 +6,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- The meta-package now also references the Updating, Upserting and Deletion packages (#299). They are released from their own repositories and are not aggregated as submodules:
+
+  | Package | Version | Contents |
+  |---------|---------|----------|
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Updating` | `0.1.0-preview.0.2.1` | `PostgreSqlStoredSchemaDataSetWithUpdatedRows` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Upserting` | `0.1.0-preview.0.1.1` | `PostgreSqlStoredSchemaDataSetWithUpsertedRows` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Deletion` | `0.1.0-preview.1.1.1` | `PostgreSqlStoredSchemaDataSetWithDeletedRows` |
+
+### Changed
+
+- Updated `Pure.RelationalSchema.Storage.PostgreSQL.Querying` to its latest release (#297).
+
+  | Package | Version |
+  |---------|---------|
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Abstractions` | `0.1.0-preview.0.2.0` (unchanged) |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Creation` | `0.1.0-preview.1.0.0` (unchanged) |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Querying` | `0.1.0-preview.0.11.0` → `0.1.0-preview.0.13.3` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Insertion` | `0.1.0-preview.1.1.0` (unchanged) |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Migration` | `0.1.0-preview.1.0.0` (unchanged) |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Destruction` | `0.1.0-preview.0.2.0` (unchanged) |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Existence` | `0.1.0-preview.0.2.0` (unchanged) |
+
 ## [0.1.0-preview.11.0.0] — 2026-11-11
 
 ### Added
