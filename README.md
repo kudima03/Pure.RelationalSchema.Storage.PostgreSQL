@@ -113,7 +113,7 @@ if (stored.BoolValue)
 
 ## Working on the packages together
 
-The package repositories are included as submodules under `modules/`, pinned to their released tags, and `src/Pure.RelationalSchema.Storage.PostgreSQL.slnx` opens all of them in one solution.
+The package repositories are included as submodules under `modules/`, and `src/Pure.RelationalSchema.Storage.PostgreSQL.slnx` opens all of them in one solution. The submodules track the `main` branch of each repository (`branch = main` in `.gitmodules`) and Dependabot moves the pointers to its latest commit, so a submodule can be ahead of the last release. The meta-package itself references released NuGet versions, which may differ from the submodule commits: building the combined solution builds the current `main` sources, not necessarily the released packages.
 
 ```
 git clone --recurse-submodules https://github.com/kudima03/Pure.RelationalSchema.Storage.PostgreSQL
