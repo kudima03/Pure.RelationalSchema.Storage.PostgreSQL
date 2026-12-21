@@ -14,23 +14,35 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
   | Package | Version | Contents |
   |---------|---------|----------|
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Updating` | `0.1.0-preview.0.2.1` | `PostgreSqlStoredSchemaDataSetWithUpdatedRows` |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Upserting` | `0.1.0-preview.0.1.1` | `PostgreSqlStoredSchemaDataSetWithUpsertedRows` |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Deletion` | `0.1.0-preview.1.1.1` | `PostgreSqlStoredSchemaDataSetWithDeletedRows` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Updating` | `0.1.0-preview.1.0.0` | `PostgreSqlStoredSchemaDataSetWithUpdatedRows` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Upserting` | `0.1.0-preview.1.0.0` | `PostgreSqlStoredSchemaDataSetWithUpsertedRows` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Deletion` | `0.1.0-preview.2.0.0` | `PostgreSqlStoredSchemaDataSetWithDeletedRows` |
 
 ### Changed
 
-- Updated `Pure.RelationalSchema.Storage.PostgreSQL.Querying` to its latest release (#297).
+- **Breaking:** updated every referenced package to its latest release (#297). All of them except Abstractions are major releases; see each package's changelog for details.
 
   | Package | Version |
   |---------|---------|
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Abstractions` | `0.1.0-preview.0.2.0` (unchanged) |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Creation` | `0.1.0-preview.1.0.0` (unchanged) |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Querying` | `0.1.0-preview.0.11.0` → `0.1.0-preview.0.13.3` |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Insertion` | `0.1.0-preview.1.1.0` (unchanged) |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Migration` | `0.1.0-preview.1.0.0` (unchanged) |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Destruction` | `0.1.0-preview.0.2.0` (unchanged) |
-  | `Pure.RelationalSchema.Storage.PostgreSQL.Existence` | `0.1.0-preview.0.2.0` (unchanged) |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Abstractions` | `0.1.0-preview.0.2.0` → `0.1.0-preview.0.2.1` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Creation` | `0.1.0-preview.1.0.0` → `0.1.0-preview.2.0.0` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Querying` | `0.1.0-preview.0.11.0` → `0.1.0-preview.1.0.0` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Insertion` | `0.1.0-preview.1.1.0` → `0.1.0-preview.2.0.0` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Migration` | `0.1.0-preview.1.0.0` → `0.1.0-preview.2.0.0` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Destruction` | `0.1.0-preview.0.2.0` → `0.1.0-preview.1.0.0` |
+  | `Pure.RelationalSchema.Storage.PostgreSQL.Existence` | `0.1.0-preview.0.2.0` → `0.1.0-preview.1.0.0` |
+
+  They bring these behaviour changes:
+  - **Breaking:** `Pure.RelationalSchema.HashCodes` 4.0.0 computes different hashes, so the PostgreSQL name of every schema, table, column, index and foreign key changes. Storage created by an earlier release is not found under the new names, and it is not migrated or renamed: recreate or re-project it after upgrading, and recompute persisted hashes.
+  - **Breaking:** `Equals` throws `NotSupportedException` on every public type of the packages, as `GetHashCode` and `ToString` do, as in Pure.Primitives. This also affects `==` and `!=` between two different instances, `x == null` on a non-null variable (use `x is null` instead) and APIs that call `Equals` internally, such as `List<T>.Contains`.
+  - **Breaking:** the indexer of a dataset throws `KeyNotFoundException` for a table that is not in it, where it threw `NotSupportedException`.
+  - **Breaking:** reordering the columns of an index changes the `TableHash` of its table, so migrating such a table without an explicit `TableMapping` drops its rows; map the table to keep them.
+  - Calling `ToString` on a created, migrated or dropped schema, or on a table dataset of an inserting, updating, upserting or deleting dataset (also through string interpolation, logging or the debugger), no longer runs its SQL: it throws `NotSupportedException`.
+  - Groupings given to Insertion, Updating, Upserting and Deletion run in the given order. Adjacent groupings of one table are merged into one statement; groupings of one table separated by another table stay separate, so a grouping can rely on an earlier grouping of another table (foreign keys). A table given in more than one grouping no longer breaks the result.
+  - Migration no longer fails with `2BP01 cannot drop table ... because other objects depend on it` when a table replaced through an explicit `TableMapping` is referenced by a foreign key.
+  - Creation creates two indexes over the same columns in a different order; before, the second one was skipped.
+
+- The submodules under `modules/` point to the released tags of the versions above.
 
 ## [0.1.0-preview.11.0.0] — 2026-11-11
 

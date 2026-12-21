@@ -18,43 +18,43 @@
   <ItemGroup>
     <PackageReference
       Include="Pure.RelationalSchema.Storage.PostgreSQL.Abstractions"
-      Version="0.1.0-preview.0.2.0"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Creation"
-      Version="0.1.0-preview.1.0.0"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Deletion"
-      Version="0.1.0-preview.1.1.1"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Destruction"
-      Version="0.1.0-preview.0.2.0"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Existence"
-      Version="0.1.0-preview.0.2.0"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Insertion"
-      Version="0.1.0-preview.1.1.0"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Migration"
-      Version="0.1.0-preview.1.0.0"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Querying"
-      Version="0.1.0-preview.0.13.3"
-    />
-    <PackageReference
-      Include="Pure.RelationalSchema.Storage.PostgreSQL.Updating"
       Version="0.1.0-preview.0.2.1"
     />
     <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Creation"
+      Version="0.1.0-preview.2.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Deletion"
+      Version="0.1.0-preview.2.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Destruction"
+      Version="0.1.0-preview.1.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Existence"
+      Version="0.1.0-preview.1.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Insertion"
+      Version="0.1.0-preview.2.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Migration"
+      Version="0.1.0-preview.2.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Querying"
+      Version="0.1.0-preview.1.0.0"
+    />
+    <PackageReference
+      Include="Pure.RelationalSchema.Storage.PostgreSQL.Updating"
+      Version="0.1.0-preview.1.0.0"
+    />
+    <PackageReference
       Include="Pure.RelationalSchema.Storage.PostgreSQL.Upserting"
-      Version="0.1.0-preview.0.1.1"
+      Version="0.1.0-preview.1.0.0"
     />
   </ItemGroup>
   <ItemGroup>
