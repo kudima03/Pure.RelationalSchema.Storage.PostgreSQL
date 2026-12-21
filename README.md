@@ -24,10 +24,20 @@ PostgreSQL storage for the **Pure** relational schema ecosystem. This package ha
 Installing `Pure.RelationalSchema.Storage.PostgreSQL` pulls in all ten. To take only what you need, reference the individual packages instead.
 
 - Insertion and Querying depend on Abstractions; they do not depend on each other or on Creation.
-- Migration depends on Creation (`0.1.0-preview.0.4.0` or later), which creates what is new in the target schema, and on [`Pure.RelationalSchema.Migration.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Migration.Abstractions) (`ISchemaMigration`, `ITableMapping`, `IColumnMapping`).
+- Migration depends on Creation (`0.1.0-preview.2.0.0` or later), which creates what is new in the target schema, and on [`Pure.RelationalSchema.Migration.Abstractions`](https://github.com/kudima03/Pure.RelationalSchema.Migration.Abstractions) (`ISchemaMigration`, `ITableMapping`, `IColumnMapping`).
 - Updating, Upserting and Deletion decorate a dataset that implements `IPostgreSqlStoredSchemaDataSet` (from Abstractions), such as the one Querying provides.
 - Destruction depends on none of the other packages. It finds the storage by the same schema hash that Creation uses.
 - Existence depends on none of the other packages either. It looks up the storage by the same schema hash.
+
+## Upgrading to 0.1.0-preview.12.0.0
+
+The referenced packages moved to `Pure.RelationalSchema.HashCodes` 4.0.0 and to throwing `Equals`, so:
+
+- **Storage is not carried over.** Every schema, table, column, index and foreign key gets a new PostgreSQL name, derived from the new hashes. Storage created by an earlier release is not found under the new names, and nothing renames or migrates it: recreate or re-project it after upgrading, and recompute persisted hashes. All the packages must use the same hash version, so upgrade them together.
+- `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException` on every public type. Compare the values you need instead, and use `x is null` rather than `x == null`. `ToString`, string interpolation, logging or the debugger no longer run the SQL of a created, migrated or dropped schema or of an inserting, updating, upserting or deleting table dataset.
+- The indexer of a dataset throws `KeyNotFoundException` for a table that is not in it.
+- Insertion, Updating, Upserting and Deletion run their groupings in the order given. Adjacent groupings of one table are merged into one statement; groupings of one table separated by another table stay separate statements, so a grouping can rely on an earlier grouping of another table, for example through a foreign key.
+- Reordering the columns of an index changes the `TableHash` of its table. Migrating such a table without an explicit `TableMapping` drops its rows; map the table to keep them.
 
 ## Migrating from 0.1.0-preview.8.x
 
